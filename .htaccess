@@ -1,0 +1,17 @@
+# Site da Convel Consultoria publicado em gabrielcunhalima.dev/corvel (export estático do Next.js)
+
+ErrorDocument 404 /corvel/404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Next 16 pede "__next.<segmento>.__PAGE__.txt", mas o export grava "__next.<segmento>/__PAGE__.txt"
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)__next\.([^/]+)\.__PAGE__\.txt$ $1__next.$2/__PAGE__.txt [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|png|ico|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
